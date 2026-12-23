@@ -1,0 +1,27 @@
+# 小易五笔86版介绍页浏览计数 · Cloudflare Worker 配置
+#
+# 部署步骤：
+#   1. 安装 Node.js 与 Wrangler：npm i -g wrangler
+#   2. 登录 Cloudflare：wrangler login
+#   3. 创建 D1 数据库：wrangler d1 create xymini-views
+#      把输出的 database_id 填到下方 database_id
+#   4. 部署：wrangler deploy --config wrangler.toml
+#   5. 把部署输出的 Worker 地址（如 https://xymini-view-counter.<子域>.workers.dev）
+#      填到 ../index.html 中的 VIEW_COUNTER_API 常量，再推送 GitHub Pages 即可。
+#
+# 表结构由 worker.js 首次请求时自动创建，无需手动执行 SQL。
+
+name = "xymini-view-counter"
+main = "worker.js"
+compatibility_date = "2026-12-23"
+
+[vars]
+# 允许跨域访问计数接口的网页来源（逗号分隔，支持 *）
+ALLOWED_ORIGINS = "https://xymini.github.io,http://localhost:8000,http://127.0.0.1:8000"
+# 去重哈希盐值，可改成任意随机串
+SALT = "xymini-view-counter-v1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "xymini-views"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

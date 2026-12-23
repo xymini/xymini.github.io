@@ -256,6 +256,8 @@
   footer .fl{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:8px}
   footer img{width:26px;height:26px;border-radius:6px}
   footer b{color:var(--txt)}
+  footer .viewcount{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12px}
+  footer .viewcount b{color:var(--green2);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -421,6 +423,7 @@
   <div class="wrap">
     <div class="fl"><img src="assets/logo.png" alt=""><b>小易五笔86版</b> · v1.0</div>
     <div>五笔86 + 拼音混输 · 免安装全局中文输入法</div>
+    <div class="viewcount">本站浏览 <b id="viewCount">—</b> 次<span id="busuanzi_value_site_pv" hidden></span></div>
   </div>
 </footer>
 
@@ -606,6 +609,69 @@ renderSwatches();
 renderDemo();
 renderGallery();
 renderKeys();
+
+/* ---------- 浏览计数 ----------
+   部署 counter-worker 后，把 Worker 地址填入 VIEW_COUNTER_API（如 https://xymini-view-counter.xxx.workers.dev）。
+   留空时自动使用 Vercount（兼容不蒜子 id 的公共计数，Cloudflare 后端）兜底，零配置即可显示。 */
+const VIEW_COUNTER_API = '';
+const VIEW_SITE_URL = 'https://xymini.github.io/';
+(function initViewCounter(){
+  const el = document.getElementById('viewCount');
+  if (!el) return;
+  const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+  const set = n => { el.textContent = fmt(n); };
+
+  function fallbackVercount(){
+    // 本地打开（file:// 或 localhost）时公共脚本拿不到有效站点 URL，直接按正式地址取数
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      fetch('https://events.vercount.one/api/v2/log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: VIEW_SITE_URL, isNewUv: false }),
+        signal: AbortSignal.timeout(5000),
+      }).then(r => r.json()).then(d => {
+        const v = d && d.data && d.data.site_pv;
+        if (v != null) set(v);
+      }).catch(()=>{});
+      return;
+    }
+    if (document.getElementById('vercount-script')) return;
+    const s = document.createElement('script');
+    s.id = 'vercount-script';
+    s.src = 'https://events.vercount.one/js';
+    s.async = true;
+    document.head.appendChild(s);
+    const bz = document.getElementById('busuanzi_value_site_pv');
+    let ticks = 0;
+    const timer = setInterval(()=>{
+      const v = parseInt((bz && bz.textContent || '').replace(/[^\d]/g,''), 10);
+      if (v > 0) { set(v); clearInterval(timer); }
+      else if (++ticks > 24) clearInterval(timer);
+    }, 250);
+  }
+
+  const api = (VIEW_COUNTER_API || '').replace(/\/+$/, '');
+  if (!api) { fallbackVercount(); return; }
+
+  const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  const seenKey = 'xymini_viewed_' + today;
+  const req = method => fetch(api + '/api/views', {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(4000),
+    keepalive: method === 'POST',
+  }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+
+  req('GET').then(d => set(d.views)).catch(()=>{});
+  let seen = false;
+  try { seen = !!localStorage.getItem(seenKey); } catch(e){}
+  if (!seen) {
+    req('POST').then(d => {
+      set(d.views);
+      try { localStorage.setItem(seenKey, '1'); } catch(e){}
+    }).catch(fallbackVercount);
+  }
+})();
 </script>
 </body>
 </html>
