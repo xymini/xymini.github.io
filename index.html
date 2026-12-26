@@ -60,6 +60,7 @@
 
   .spotlight{display:flex;align-items:center;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
   .spotlight h3{font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
+  .spotlight-tail{font-size:.6em;font-weight:600;color:var(--sub);letter-spacing:0}
   .spotlight kbd{display:inline-block;padding:1px 10px;border-radius:7px;border:1px solid var(--green);background:rgba(47,191,107,.22);color:var(--green2);font:800 .95em/1.5 "Segoe UI",sans-serif;box-shadow:0 2px 0 rgba(47,191,107,.45)}
   @media(max-width:600px){.spotlight{text-align:center;padding:16px 18px}}
 
@@ -139,7 +140,7 @@
     <div class="sec-head"><span class="kicker">Interactive Demo</span><h2>候选框，按你的习惯来</h2></div>
     <div class="spotlight">
       <div>
-        <h3>候选框可以隐藏，按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示</h3>
+        <h3>候选框可以隐藏，按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示<span class="spotlight-tail">，上屏后自动隐藏</span></h3>
       </div>
     </div>
   </div>
