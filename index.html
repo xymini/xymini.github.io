@@ -43,6 +43,8 @@
   .btn-primary{background:linear-gradient(100deg,#2fbf6b,#28a85c);color:#041a0c;box-shadow:0 8px 28px var(--glow)}
   .btn-primary:hover{transform:translateY(-2px)}
   .dlbar{text-align:center;padding:4px 0 32px}
+  .dlcount{display:flex;width:fit-content;align-items:center;gap:5px;margin:12px auto 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12px;color:var(--sub)}
+  .dlcount b{color:var(--green2);font-variant-numeric:tabular-nums}
 
   .sec-head{text-align:center;margin:26px 0 22px}
   .kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--green);margin-bottom:8px}
@@ -56,19 +58,17 @@
   .card h3{font-size:13.5px;margin-bottom:3px}
   .card p{font-size:12px;line-height:1.5;color:var(--sub)}
 
-  .spotlight{display:flex;align-items:center;gap:22px;padding:24px 28px;border-radius:18px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
-  .spotlight .eq{flex:none;width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:16px;border:1px solid rgba(126,226,168,.45);background:rgba(47,191,107,.18);color:var(--green2);font-size:40px;font-weight:900;line-height:1;box-shadow:0 0 26px rgba(47,191,107,.28)}
+  .spotlight{display:flex;align-items:center;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
   .spotlight h3{font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
-  .spotlight p{margin-top:7px;color:var(--sub);font-size:14px}
   .spotlight kbd{display:inline-block;padding:1px 10px;border-radius:7px;border:1px solid var(--green);background:rgba(47,191,107,.22);color:var(--green2);font:800 .95em/1.5 "Segoe UI",sans-serif;box-shadow:0 2px 0 rgba(47,191,107,.45)}
-  @media(max-width:600px){.spotlight{flex-direction:column;text-align:center;gap:14px;padding:22px 18px}}
+  @media(max-width:600px){.spotlight{text-align:center;padding:16px 18px}}
 
   .lab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .lab-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
   .lab-bar .d{width:10px;height:10px;border-radius:50%}
   .lab-bar .d:nth-child(1){background:#ff5f57}.lab-bar .d:nth-child(2){background:#febc2e}.lab-bar .d:nth-child(3){background:#28c840}
   .lab-bar .title{margin-left:10px;font-size:12.5px;color:var(--sub)}
-  .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:18px 20px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.12)}
+  .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:18px 20px;border-top:1px solid var(--line);background:rgba(0,0,0,.12)}
   @media(max-width:760px){.controls{grid-template-columns:1fr}}
   .ctrl label{display:block;font-size:12px;color:var(--sub);margin-bottom:8px;font-weight:600}
   .ctrl .row{display:flex;gap:6px;flex-wrap:wrap}
@@ -82,9 +82,9 @@
   .sw:hover{transform:scale(1.12)}
   .sw.on{border-color:var(--green2);box-shadow:0 0 0 2px rgba(47,191,107,.5)}
   .sw::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(135deg,transparent 50%,var(--sw-mark) 50%)}
-  .stage{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.08),transparent 62%)}
-  .fake-input{width:min(440px,100%);min-height:48px;border-radius:9px;background:#fbfcfb;border:1px solid #cfd6d1;display:flex;align-items:center;padding:0 15px;position:relative}
-  .fake-input .typed{font-size:18px;color:#1a1a1a;letter-spacing:1px}
+  .stage{min-height:170px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:24px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.08),transparent 62%)}
+  .fake-input{width:min(72px,100%);min-height:32px;flex:none;border-radius:8px;background:#fbfcfb;border:1px solid #cfd6d1;display:flex;align-items:center;padding:0 10px;position:relative}
+  .fake-input .typed{font-size:15px;color:#1a1a1a;letter-spacing:.5px}
   .underline{height:3px;border-radius:2px;position:absolute;left:15px;bottom:8px}
   .cand{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5);border:1px solid;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
   .cand-item{display:flex;align-items:center;gap:5px;padding:0 11px;cursor:pointer;white-space:nowrap}
@@ -94,6 +94,7 @@
   .cand-arrows{display:flex;align-items:center;gap:4px;padding:0 10px;margin-left:auto;border-left:1px solid rgba(128,128,128,.25)}
   .cand-arrows span{font-size:1.05em;font-weight:700}
   .cand-arrows .off{opacity:.35}
+  @media(max-width:680px){.stage{flex-direction:column;gap:16px}}
 
 
   .links{margin-top:10px;display:flex;gap:20px;justify-content:center;font-size:12.5px;color:var(--sub)}
@@ -128,7 +129,7 @@
 <section id="features">
   <div class="wrap">
     <div class="grid">
-      <div class="card"><h3>五笔86 + 拼音混输</h3><p>忘记五笔码时直接拼拼音；用户库自定义词自动算码并置顶。</p></div>
+      <div class="card"><h3>五笔86 + 拼音混输</h3><p>支持纯五笔、纯拼音、英文模式；忘记五笔码时直接拼拼音，用户库自定义词自动算码置顶。</p></div>
       <div class="card"><h3>绿色版 · 免安装</h3><p>单个 exe 约 2.8 MB，拷走即用，不写系统、不进语言栏、免管理员，Win7~Win11 直接运行。</p></div>
       <div class="card"><h3>调频与 GBK 检索</h3><p>选字加分越用越顺手；可按需切换 GBK 生僻字库或仅空码检索。</p></div>
       <div class="card"><h3>20 套主题</h3><p>护眼绿、暗夜黑、奶油绿……深浅兼备，支持跟随系统明暗。</p></div>
@@ -137,10 +138,8 @@
     </div>
     <div class="sec-head"><span class="kicker">Interactive Demo</span><h2>候选框，按你的习惯来</h2></div>
     <div class="spotlight">
-      <div class="eq">＝</div>
       <div>
-        <h3>候选框可以隐藏，按 <kbd>＝</kbd> 临时显示</h3>
-        <p>关闭「显示候选框」后打字更清爽；需要挑字时按一下 <kbd>＝</kbd>（或 <kbd>-</kbd>）即可临时唤出候选框，上屏后自动恢复隐藏。</p>
+        <h3>候选框可以隐藏，按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示</h3>
       </div>
     </div>
   </div>
@@ -150,6 +149,10 @@
   <div class="wrap">
     <div class="lab">
       <div class="lab-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="title">小易五笔86版 · 候选框预览</span></div>
+      <div class="stage" id="stage">
+        <div class="fake-input" id="demoInput"><span class="typed" id="demoCode">yghg</span><span class="underline" id="demoUnderline"></span></div>
+        <div class="cand" id="demoCand"></div>
+      </div>
       <div class="controls">
         <div class="ctrl">
           <label>候选框主题（20 套）</label>
@@ -174,16 +177,13 @@
           </div>
         </div>
       </div>
-      <div class="stage" id="stage">
-        <div class="fake-input" id="demoInput"><span class="typed" id="demoCode">yghg</span><span class="underline" id="demoUnderline"></span></div>
-        <div class="cand" id="demoCand"></div>
-      </div>
     </div>
   </div>
 </section>
 
 <div class="wrap dlbar">
-  <a class="btn btn-primary" href="%E5%B0%8F%E6%98%93%E4%BA%94%E7%AC%9486%E7%89%88v1.0.exe" download="小易五笔86版v1.0.exe">下载绿色版 ↓</a>
+  <a class="btn btn-primary" id="downloadBtn" href="%E5%B0%8F%E6%98%93%E4%BA%94%E7%AC%9486%E7%89%88v1.0.exe" download="小易五笔86版v1.0.exe">下载绿色版 ↓</a>
+  <div class="dlcount">已下载 <b id="downloadCount">—</b> 次</div>
 </div>
 
 <footer>
@@ -317,6 +317,30 @@ const VIEW_SITE_URL='https://xymini.github.io/';
   req('GET').then(d=>set(d.views)).catch(()=>{});
   let seen=false;try{seen=!!localStorage.getItem(seenKey);}catch(e){}
   if(!seen)req('POST').then(d=>{set(d.views);try{localStorage.setItem(seenKey,'1');}catch(e){}}).catch(fallbackVercount);
+})();
+
+/* 下载计数：配置 DOWNLOAD_COUNTER_API（或复用 VIEW_COUNTER_API）的 /api/downloads；未部署时退回本机计数 */
+const DOWNLOAD_COUNTER_API='';
+(function initDownloadCounter(){
+  const el=document.getElementById('downloadCount');if(!el)return;
+  const btn=document.getElementById('downloadBtn');
+  const set=n=>{el.textContent=Number(n||0).toLocaleString('zh-CN');};
+  const key='xymini_downloads';
+  const localGet=()=>{try{return parseInt(localStorage.getItem(key)||'0',10)||0;}catch(e){return 0;}};
+  const localAdd=()=>{const n=localGet()+1;try{localStorage.setItem(key,String(n));}catch(e){}return n;};
+  const api=(DOWNLOAD_COUNTER_API||VIEW_COUNTER_API||'').replace(/\/+$/,'');
+  const endpoint=api?api+'/api/downloads':'';
+  fetchGet(endpoint,d=>{if(d&&d.downloads!=null)set(d.downloads);else set(localGet());});
+  if(btn)btn.addEventListener('click',()=>{
+    const n=localAdd();
+    if(!endpoint){set(n);return;}
+    fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(4000),keepalive:true})
+      .then(r=>r.ok?r.json():null).then(d=>{if(d&&d.downloads!=null)set(d.downloads);else set(n);}).catch(()=>set(n));
+  });
+  function fetchGet(url,ok){
+    if(!url){ok(null);return;}
+    fetch(url,{signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).then(ok).catch(()=>ok(null));
+  }
 })();
 </script>
 </body>
