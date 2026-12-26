@@ -3,261 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="小易五笔86版 —— 免安装、全局通用的五笔86 + 拼音混输输入法。20 套主题、候选框长短与颜色自由定制。">
-<title>小易五笔86版 v1.0 · 免安装全局中文输入法</title>
+<meta name="description" content="小易五笔86版 —— 免安装绿色版（单文件）五笔86 + 拼音混输输入法，Win7~Win11 直接运行，20 套候选框主题自由定制。">
+<title>小易五笔86版 v1.0 绿色版 · 免安装全局中文输入法</title>
 <link rel="icon" href="assets/logo.png" type="image/png">
 <style>
   :root{
-    --bg:#0b0f0e;
-    --bg2:#111715;
-    --panel:rgba(255,255,255,.045);
-    --panel2:rgba(255,255,255,.07);
-    --line:rgba(255,255,255,.10);
-    --txt:#e8efea;
-    --sub:#9db0a5;
-    --green:#2fbf6b;
-    --green2:#7ee2a8;
-    --glow:rgba(47,191,107,.35);
-    --radius:16px;
-    --maxw:1120px;
+    --bg:#0b0f0e;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.10);--txt:#e8efea;--sub:#9db0a5;
+    --green:#2fbf6b;--green2:#7ee2a8;--glow:rgba(47,191,107,.35);--radius:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
-    background:var(--bg);
-    color:var(--txt);
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-
-  /* ---------- 背景光晕 ---------- */
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
   .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-  .aurora::before,.aurora::after{
-    content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.25;
-  }
-  .aurora::before{width:620px;height:620px;background:#1f9d55;top:-180px;left:-160px}
-  .aurora::after{width:560px;height:560px;background:#1a6fbf;top:38%;right:-220px;opacity:.14}
+  .aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.22}
+  .aurora::before{width:580px;height:580px;background:#1f9d55;top:-180px;left:-160px}
+  .aurora::after{width:520px;height:520px;background:#1a6fbf;top:40%;right:-220px;opacity:.12}
 
-  /* ---------- 导航 ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(16px);
-    background:rgba(11,15,14,.72);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:.5px}
-  .brand img{width:34px;height:34px;border-radius:8px}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(11,15,14,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+  .brand img{width:30px;height:30px;border-radius:7px}
   .brand span{background:linear-gradient(90deg,var(--green2),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .navlinks{display:flex;gap:28px;font-size:14px;color:var(--sub)}
-  .navlinks a{transition:color .2s}
+  .navlinks{display:flex;gap:26px;font-size:14px;color:var(--sub)}
   .navlinks a:hover{color:var(--green2)}
-  .navcta{
-    padding:9px 20px;border:1px solid var(--green);border-radius:999px;
-    color:var(--green2);font-size:14px;font-weight:600;transition:.25s;
-  }
-  .navcta:hover{background:var(--green);color:#06210f;box-shadow:0 0 24px var(--glow)}
-  @media(max-width:760px){.navlinks{display:none}}
+  @media(max-width:680px){.navlinks{display:none}}
 
-  /* ---------- Hero ---------- */
-  .hero{padding:88px 0 54px;text-align:center}
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:7px 16px;border:1px solid var(--line);border-radius:999px;
-    background:var(--panel);font-size:13px;color:var(--sub);margin-bottom:26px;
-  }
-  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-  .hero h1{
-    font-size:clamp(40px,7vw,74px);line-height:1.12;font-weight:900;letter-spacing:-1px;
-  }
+  section{padding:28px 0}
+  .hero{padding:36px 0 12px;text-align:center}
+#features{padding-top:16px}
+  .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:11.5px;color:var(--sub);margin-bottom:12px}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.18;font-weight:900;letter-spacing:-.5px}
   .hero h1 .g{background:linear-gradient(100deg,#7ee2a8,#2fbf6b 55%,#5ad0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lead{max-width:660px;margin:22px auto 0;font-size:clamp(16px,2.2vw,19px);color:var(--sub)}
-  .hero .tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
-  .tag{
-    padding:7px 15px;border-radius:999px;background:var(--panel);
-    border:1px solid var(--line);font-size:13px;color:#cfe0d5;
-  }
-  .tag b{color:var(--green2);font-weight:700}
-  .btns{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:13px 26px;border-radius:12px;font-size:15px;font-weight:700;transition:.25s;
-  }
-  .btn-primary{background:linear-gradient(100deg,#2fbf6b,#28a85c);color:#041a0c;box-shadow:0 8px 30px var(--glow)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 38px var(--glow)}
-  .btn-ghost{border:1px solid var(--line);background:var(--panel);color:var(--txt)}
-  .btn-ghost:hover{border-color:var(--green);color:var(--green2)}
+  .hero .lead{max-width:580px;margin:10px auto 0;font-size:14px;color:var(--sub)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:11px;font-size:14.5px;font-weight:700;transition:.2s}
+  .btn-primary{background:linear-gradient(100deg,#2fbf6b,#28a85c);color:#041a0c;box-shadow:0 8px 28px var(--glow)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .dlbar{text-align:center;padding:4px 0 32px}
 
-  /* ---------- section 通用 ---------- */
-  section{padding:66px 0}
-  .sec-head{max-width:720px;margin:0 auto 40px;text-align:center}
-  .kicker{
-    display:inline-block;font-size:12px;font-weight:800;letter-spacing:2.5px;
-    color:var(--green);text-transform:uppercase;margin-bottom:12px;
-  }
-  .sec-head h2{font-size:clamp(28px,4.4vw,40px);font-weight:850;letter-spacing:-.5px}
-  .sec-head p{color:var(--sub);margin-top:12px;font-size:15px}
+  .sec-head{text-align:center;margin:26px 0 22px}
+  .kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--green);margin-bottom:8px}
+  .sec-head h2{font-size:clamp(24px,3.6vw,32px);font-weight:850}
 
-  /* ---------- Hero 演示框 ---------- */
-  .hero-stage{
-    max-width:760px;margin:48px auto 0;padding:26px;
-    border:1px solid var(--line);border-radius:22px;
-    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
-    box-shadow:0 30px 80px rgba(0,0,0,.45);
-  }
-  .stage-win{display:flex;flex-direction:column;gap:14px;align-items:center}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.grid{grid-template-columns:1fr}}
+  .card{padding:11px 15px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);transition:.2s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(47,191,107,.45);background:var(--panel2)}
+  .card h3{font-size:13.5px;margin-bottom:3px}
+  .card p{font-size:12px;line-height:1.5;color:var(--sub)}
 
-  /* ---------- 特性卡片 ---------- */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.grid{grid-template-columns:1fr}}
-  .card{
-    padding:26px;border:1px solid var(--line);border-radius:var(--radius);
-    background:var(--panel);transition:.28s;position:relative;overflow:hidden;
-  }
-  .card:hover{transform:translateY(-5px);border-color:rgba(47,191,107,.45);background:var(--panel2)}
-  .card .ic{
-    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
-    font-size:22px;background:rgba(47,191,107,.12);border:1px solid rgba(47,191,107,.28);margin-bottom:16px;
-  }
-  .card h3{font-size:17px;margin-bottom:7px}
-  .card p{font-size:13.5px;color:var(--sub)}
+  .spotlight{display:flex;align-items:center;gap:22px;padding:24px 28px;border-radius:18px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
+  .spotlight .eq{flex:none;width:68px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:16px;border:1px solid rgba(126,226,168,.45);background:rgba(47,191,107,.18);color:var(--green2);font-size:40px;font-weight:900;line-height:1;box-shadow:0 0 26px rgba(47,191,107,.28)}
+  .spotlight h3{font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
+  .spotlight p{margin-top:7px;color:var(--sub);font-size:14px}
+  .spotlight kbd{display:inline-block;padding:1px 10px;border-radius:7px;border:1px solid var(--green);background:rgba(47,191,107,.22);color:var(--green2);font:800 .95em/1.5 "Segoe UI",sans-serif;box-shadow:0 2px 0 rgba(47,191,107,.45)}
+  @media(max-width:600px){.spotlight{flex-direction:column;text-align:center;gap:14px;padding:22px 18px}}
 
-  /* ---------- 演示器 ---------- */
-  .lab{
-    border:1px solid var(--line);border-radius:22px;overflow:hidden;
-    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
-    box-shadow:0 24px 70px rgba(0,0,0,.4);
-  }
-  .lab-bar{
-    display:flex;align-items:center;gap:8px;padding:14px 18px;
-    border-bottom:1px solid var(--line);background:rgba(0,0,0,.2);
-  }
-  .lab-bar .d{width:11px;height:11px;border-radius:50%}
+  .lab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .lab-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
+  .lab-bar .d{width:10px;height:10px;border-radius:50%}
   .lab-bar .d:nth-child(1){background:#ff5f57}.lab-bar .d:nth-child(2){background:#febc2e}.lab-bar .d:nth-child(3){background:#28c840}
-  .lab-bar .title{margin-left:12px;font-size:13px;color:var(--sub)}
-  .lab-body{padding:30px}
-  .controls{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
-    padding:20px 22px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.14);
-  }
+  .lab-bar .title{margin-left:10px;font-size:12.5px;color:var(--sub)}
+  .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:18px 20px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.12)}
   @media(max-width:760px){.controls{grid-template-columns:1fr}}
-  .ctrl label{display:block;font-size:12px;color:var(--sub);margin-bottom:9px;font-weight:600;letter-spacing:.5px}
-  .ctrl .row{display:flex;gap:7px;flex-wrap:wrap}
-  .chip{
-    padding:6px 13px;border-radius:8px;border:1px solid var(--line);
-    background:var(--panel);font-size:13px;cursor:pointer;transition:.18s;color:var(--sub);user-select:none;
-  }
+  .ctrl label{display:block;font-size:12px;color:var(--sub);margin-bottom:8px;font-weight:600}
+  .ctrl .row{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;cursor:pointer;color:var(--sub);user-select:none;transition:.15s}
   .chip:hover{border-color:var(--green);color:var(--green2)}
   .chip.on{background:var(--green);color:#04190c;border-color:var(--green);font-weight:700}
   input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
   .rangeval{float:right;color:var(--green2);font-weight:700}
-  .theme-swatches{display:flex;flex-wrap:wrap;gap:8px}
-  .sw{
-    width:30px;height:30px;border-radius:8px;cursor:pointer;border:2px solid transparent;
-    transition:.15s;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12);
-  }
+  .theme-swatches{display:flex;flex-wrap:wrap;gap:7px}
+  .sw{width:27px;height:27px;border-radius:7px;cursor:pointer;border:2px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.12);position:relative;transition:.15s}
   .sw:hover{transform:scale(1.12)}
   .sw.on{border-color:var(--green2);box-shadow:0 0 0 2px rgba(47,191,107,.5)}
-  .sw::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,transparent 50%,var(--sw-mark) 50%);opacity:.9}
-
-  .stage{
-    min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-    padding:34px 20px;
-    background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.09),transparent 62%);
-  }
-  /* 模拟输入框 */
-  .fake-input{
-    width:min(460px,100%);min-height:52px;border-radius:10px;
-    background:#fbfcfb;border:1px solid #cfd6d1;
-    display:flex;align-items:center;padding:0 16px;position:relative;
-    box-shadow:0 4px 16px rgba(0,0,0,.25);
-  }
-  .fake-input .ph{color:#b7c0ba;font-size:16px}
-  .fake-input .typed{font-size:19px;color:#1a1a1a;letter-spacing:1px;font-family:"Microsoft YaHei",sans-serif}
-  .underline{height:3px;border-radius:2px;position:absolute;left:16px;bottom:8px;transition:.2s}
-
-  /* 候选框（关键：还原真实绘制） */
-  .cand{
-    display:flex;align-items:stretch;border-radius:8px;overflow:hidden;
-    box-shadow:0 14px 40px rgba(0,0,0,.5);border:1px solid;
-    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
-    transition:width .2s;
-  }
-  .cand-item{
-    display:flex;align-items:center;gap:5px;padding:0 12px;cursor:pointer;white-space:nowrap;
-    transition:background .12s;
-  }
+  .sw::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(135deg,transparent 50%,var(--sw-mark) 50%)}
+  .stage{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.08),transparent 62%)}
+  .fake-input{width:min(440px,100%);min-height:48px;border-radius:9px;background:#fbfcfb;border:1px solid #cfd6d1;display:flex;align-items:center;padding:0 15px;position:relative}
+  .fake-input .typed{font-size:18px;color:#1a1a1a;letter-spacing:1px}
+  .underline{height:3px;border-radius:2px;position:absolute;left:15px;bottom:8px}
+  .cand{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5);border:1px solid;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  .cand-item{display:flex;align-items:center;gap:5px;padding:0 11px;cursor:pointer;white-space:nowrap}
   .cand-item .num{font-size:.72em;opacity:.62;font-weight:600}
   .cand-item .txt{font-weight:600}
   .cand-item .hint{font-size:.68em;opacity:.85}
   .cand-arrows{display:flex;align-items:center;gap:4px;padding:0 10px;margin-left:auto;border-left:1px solid rgba(128,128,128,.25)}
-  .cand-arrows span{font-size:1.05em;font-weight:700;cursor:pointer;user-select:none}
-  .cand-arrows .off{opacity:.35;cursor:default}
-  .lab-note{text-align:center;font-size:12px;color:var(--sub);margin-top:4px}
-  .lab-note b{color:var(--green2)}
+  .cand-arrows span{font-size:1.05em;font-weight:700}
+  .cand-arrows .off{opacity:.35}
 
-  /* ---------- 主题画廊 ---------- */
-  .gallery{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
-  }
-  @media(max-width:760px){.gallery{grid-template-columns:1fr}}
-  .gallery .g-item{
-    border:1px solid var(--line);border-radius:14px;padding:18px;
-    background:var(--panel);display:flex;flex-direction:column;gap:12px;
-  }
-  .g-item .g-label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
-  .g-item .g-label i{width:10px;height:10px;border-radius:3px;display:inline-block}
-  .g-item .g-stage{
-    border-radius:10px;padding:18px;display:grid;place-items:center;min-height:74px;
-    background:repeating-conic-gradient(#2a312d 0 25%,#222824 0 50%) 0/18px 18px;
-  }
 
-  /* ---------- 快捷键 ---------- */
-  .keys-wrap{
-    display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto;
-  }
-  @media(max-width:640px){.keys-wrap{grid-template-columns:1fr}}
-  .keyrow{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
-  }
-  .keyrow .lbl{font-size:14px;color:#dce8e0}
-  kbd{
-    font-family:"Segoe UI",sans-serif;font-size:12.5px;font-weight:700;
-    padding:5px 11px;border-radius:7px;color:var(--green2);
-    background:rgba(47,191,107,.1);border:1px solid rgba(47,191,107,.35);
-    box-shadow:0 2px 0 rgba(0,0,0,.35);white-space:nowrap;
-  }
-  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-  @media(max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}}
-  .fact{text-align:center;padding:22px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-  .fact .n{font-size:30px;font-weight:900;color:var(--green2)}
-  .fact .t{font-size:12.5px;color:var(--sub);margin-top:4px}
-
-  /* ---------- 下载 CTA ---------- */
-  .cta{
-    text-align:center;padding:52px 30px;border-radius:22px;
-    border:1px solid rgba(47,191,107,.35);
-    background:linear-gradient(150deg,rgba(47,191,107,.14),rgba(47,191,107,.03));
-    box-shadow:0 20px 60px rgba(0,0,0,.35);
-  }
-  .cta h2{font-size:clamp(26px,4vw,36px);font-weight:850}
-  .cta p{color:var(--sub);margin:14px auto 26px;max-width:560px}
-  .cta .step{display:inline-flex;gap:10px;align-items:center;color:var(--sub);font-size:13px;margin-top:20px}
-  .cta .step b{color:var(--green2)}
-
-  /* ---------- 页脚 ---------- */
-  footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px;text-align:center;color:var(--sub);font-size:13px}
-  footer .fl{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:8px}
-  footer img{width:26px;height:26px;border-radius:6px}
+  .links{margin-top:10px;display:flex;gap:20px;justify-content:center;font-size:12.5px;color:var(--sub)}
+  .links a{text-decoration:underline;text-underline-offset:3px}
+  .links a:hover{color:var(--green2)}
+  footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--sub);font-size:12.5px}
+  footer .fl{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:6px}
+  footer img{width:24px;height:24px;border-radius:6px}
   footer b{color:var(--txt)}
-  footer .viewcount{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12px}
-  footer .viewcount b{color:var(--green2);font-variant-numeric:tabular-nums}
+  .viewcount{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12px}
+  .viewcount b{color:var(--green2);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -267,89 +114,45 @@
   <div class="wrap nav">
     <div class="brand"><img src="assets/logo.png" alt="logo"><span>小易五笔86版</span></div>
     <nav class="navlinks">
-      <a href="#features">特性</a>
-      <a href="#lab">候选框演示</a>
-      <a href="#themes">主题</a>
-      <a href="#keys">快捷键</a>
+      <a href="#features">特性</a><a href="#lab">候选框演示</a>
     </nav>
-    <a class="navcta" href="#download">获取程序</a>
   </div>
 </header>
 
-<!-- Hero -->
-<div class="wrap">
-  <section class="hero">
-    <div class="badge"><span class="dot"></span> v1.0 · 免安装 · 单文件 · 全局通用</div>
-    <h1>会五笔，就会用<span class="g">小易</span><br>中文输入，本该如此简单</h1>
-    <p class="lead">五笔86 与拼音混输的全局中文输入法。双击即用，无需安装、无需管理员、不进语言栏，在任意程序的文本框里都能打字。</p>
-    <div class="tags">
-      <span class="tag"><b>五笔86</b> + 拼音混输</span>
-      <span class="tag"><b>20 套</b>候选框主题</span>
-      <span class="tag">候选<b>长短 / 颜色</b>自由定制</span>
-      <span class="tag"><b>重码调频</b>越用越顺手</span>
-      <span class="tag"><b>date/time/week</b> 快捷码</span>
-    </div>
-    <div class="btns">
-      <a class="btn btn-primary" href="#download">获取程序 ↓</a>
-      <a class="btn btn-ghost" href="#lab">体验候选框演示</a>
-    </div>
+<section class="hero wrap">
+  <div class="badge"><span class="dot"></span> v1.0 绿色版 · 免安装 · 单文件 · Win7~Win11 直接运行</div>
+  <h1>会五笔，就会用<span class="g">小易</span></h1>
+  <p class="lead">五笔86 与拼音混输的全局中文输入法。绿色版单文件，下载后双击即用，无需安装、无需管理员、不进语言栏，在任意程序的文本框里都能打字。</p>
+</section>
 
-    <div class="hero-stage">
-      <div class="stage-win">
-        <div class="fake-input" id="heroInput">
-          <span class="typed" id="heroCode">xiaoyi</span>
-        </div>
-        <div class="cand" id="heroCand"></div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- 特性 -->
 <section id="features">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Why Xiaoyi</span>
-      <h2>为「打字」这件事，做减法</h2>
-      <p>没有复杂的安装与配置，把输入这件事交还给最纯粹的五笔体验。</p>
-    </div>
     <div class="grid">
-      <div class="card"><div class="ic">⌨</div><h3>五笔86 + 拼音混输</h3><p>五笔编码与拼音可以混着打，忘记五笔码时直接拼拼音，候选照样出来。</p></div>
-      <div class="card"><div class="ic">⚡</div><h3>免安装 · 双击即用</h3><p>单个 exe 文件，不写系统、不进语言栏、无需管理员权限，拷到哪都能用。</p></div>
-      <div class="card"><div class="ic">🌐</div><h3>全局通用</h3><p>通过全局钩子工作，记事本、浏览器、Office 等任意程序的文本框里都能输入。</p></div>
-      <div class="card"><div class="ic">📈</div><h3>智能调频</h3><p>常用字自动前置，越打越贴合你的习惯；简码不参与调频，保持手感稳定。</p></div>
-      <div class="card"><div class="ic">，。</div><h3>智能标点 · 全角半角</h3><p>数字后标点自动切换英文半角；全角／半角、中英文一键切换并有光标提示。</p></div>
-      <div class="card"><div class="ic">📅</div><h3>日期时间快捷码</h3><p>输入 date / now / time / week，直接得到当前日期、时间、星期的多样候选。</p></div>
-      <div class="card"><div class="ic">🎨</div><h3>20 套主题</h3><p>暗夜黑、护眼绿、莓果粉、天空蓝……深色浅色随心换，还能跟随系统明暗。</p></div>
-      <div class="card"><div class="ic">🖱</div><h3>鼠标友好</h3><p>候选可点选、可翻页；翻页时鼠标箭头自动跟随，连续点选不打断节奏。</p></div>
-      <div class="card"><div class="ic">🔁</div><h3>z 重复上屏</h3><p>输入 z 即可重复上一次输入的内容，重复输入不再 hammer 键盘。</p></div>
+      <div class="card"><h3>五笔86 + 拼音混输</h3><p>忘记五笔码时直接拼拼音；用户库自定义词自动算码并置顶。</p></div>
+      <div class="card"><h3>绿色版 · 免安装</h3><p>单个 exe 约 2.8 MB，拷走即用，不写系统、不进语言栏、免管理员，Win7~Win11 直接运行。</p></div>
+      <div class="card"><h3>调频与 GBK 检索</h3><p>选字加分越用越顺手；可按需切换 GBK 生僻字库或仅空码检索。</p></div>
+      <div class="card"><h3>20 套主题</h3><p>护眼绿、暗夜黑、奶油绿……深浅兼备，支持跟随系统明暗。</p></div>
+      <div class="card"><h3>快捷码与智能标点</h3><p>date / now / time / week 直接出日期时间；z 重复上屏，数字后标点自动半角。</p></div>
+      <div class="card"><h3>鼠标友好</h3><p>候选可点选翻页；候选框内滚轮调字号、主题与每页候选数。</p></div>
     </div>
-    <div class="facts">
-      <div class="fact"><div class="n">86</div><div class="t">五笔编码方案</div></div>
-      <div class="fact"><div class="n">20</div><div class="t">候选框主题</div></div>
-      <div class="fact"><div class="n">1</div><div class="t">单文件免安装</div></div>
-      <div class="fact"><div class="n">0</div><div class="t">管理员权限需求</div></div>
+    <div class="sec-head"><span class="kicker">Interactive Demo</span><h2>候选框，按你的习惯来</h2></div>
+    <div class="spotlight">
+      <div class="eq">＝</div>
+      <div>
+        <h3>候选框可以隐藏，按 <kbd>＝</kbd> 临时显示</h3>
+        <p>关闭「显示候选框」后打字更清爽；需要挑字时按一下 <kbd>＝</kbd>（或 <kbd>-</kbd>）即可临时唤出候选框，上屏后自动恢复隐藏。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 候选框演示器 -->
 <section id="lab">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Interactive Demo</span>
-      <h2>候选框，按你的习惯来</h2>
-      <p>下面就是按真实程序配色 1:1 还原的候选框。切换主题、候选数量与字号，所见即所得。</p>
-    </div>
-
     <div class="lab">
-      <div class="lab-bar">
-        <span class="d"></span><span class="d"></span><span class="d"></span>
-        <span class="title">小易五笔86版 · 候选框预览</span>
-      </div>
+      <div class="lab-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="title">小易五笔86版 · 候选框预览</span></div>
       <div class="controls">
         <div class="ctrl">
-          <label>候选框主题（颜色）</label>
+          <label>候选框主题（20 套）</label>
           <div class="theme-swatches" id="swatches"></div>
         </div>
         <div class="ctrl">
@@ -358,13 +161,13 @@
             <span class="chip" data-count="3">3 个</span>
             <span class="chip on" data-count="5">5 个</span>
             <span class="chip" data-count="7">7 个</span>
-            <span class="chip" data-count="10">10 个</span>
+            <span class="chip" data-count="9">9 个</span>
           </div>
         </div>
         <div class="ctrl">
-          <label>候选框字号 <span class="rangeval" id="fsVal">21 px</span></label>
+          <label>字号 <span class="rangeval" id="fsVal">21 px</span></label>
           <input type="range" id="fontSize" min="16" max="30" value="21">
-          <div class="row" style="margin-top:12px" id="groupChips">
+          <div class="row" style="margin-top:10px" id="groupChips">
             <span class="chip on" data-group="0">五笔 khk</span>
             <span class="chip" data-group="1">拼音 xiaoyi</span>
             <span class="chip" data-group="2">date 日期</span>
@@ -372,67 +175,30 @@
         </div>
       </div>
       <div class="stage" id="stage">
-        <div class="fake-input" id="demoInput">
-          <span class="typed" id="demoCode">yghg</span>
-          <span class="underline" id="demoUnderline"></span>
-        </div>
+        <div class="fake-input" id="demoInput"><span class="typed" id="demoCode">yghg</span><span class="underline" id="demoUnderline"></span></div>
         <div class="cand" id="demoCand"></div>
       </div>
     </div>
-    <p class="lab-note">提示：上方一组「候选框主题」共 <b>20</b> 套，点击色块即可预览；候选可点选，序号超 10 自动循环。</p>
   </div>
 </section>
 
-<!-- 主题画廊 -->
-<section id="themes">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Theme Gallery</span>
-      <h2>20 套主题，总有一套合眼</h2>
-      <p>深浅兼备，从暗夜黑到奶油黄。以下为各主题的真实候选框外观。</p>
-    </div>
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
-
-<!-- 快捷键 -->
-<section id="keys">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Shortcuts</span>
-      <h2>快捷键一览</h2>
-      <p>与程序内「帮助」界面保持一致。</p>
-    </div>
-    <div class="keys-wrap" id="keysWrap"></div>
-  </div>
-</section>
-
-<!-- 下载 -->
-<section id="download">
-  <div class="wrap">
-    <div class="cta">
-      <h2>准备好，开始用小易打字</h2>
-      <p>下载 release 目录下的 <b>小易五笔86版v1.0.exe</b>，双击运行即可。托盘右键可打开设置、帮助、关于与退出。</p>
-      <a class="btn btn-primary" href="assets/logo.png" target="_blank">查看程序图标 ↗</a>
-      <div class="step"><b>1</b> 下载 exe　→　<b>2</b> 双击运行　→　<b>3</b> 任意文本框里直接打字</div>
-    </div>
-  </div>
-</section>
+<div class="wrap dlbar">
+  <a class="btn btn-primary" href="%E5%B0%8F%E6%98%93%E4%BA%94%E7%AC%9486%E7%89%88v1.0.exe" download="小易五笔86版v1.0.exe">下载绿色版 ↓</a>
+</div>
 
 <footer>
   <div class="wrap">
     <div class="fl"><img src="assets/logo.png" alt=""><b>小易五笔86版</b> · v1.0</div>
-    <div>五笔86 + 拼音混输 · 免安装全局中文输入法</div>
+    <div class="links"><a href="mailto:sq0100@foxmail.com">联系作者：sq0100@foxmail.com</a></div>
     <div class="viewcount">本站浏览 <b id="viewCount">—</b> 次<span id="busuanzi_value_site_pv" hidden></span></div>
   </div>
 </footer>
 
 <script>
-/* ---------- 真实主题配色（与程序 Config.cpp 的 GetCandPalette 完全一致） ----------
-   字段顺序：bg, fg, selBg, selFg, hint, selHint, arrow, edge */
+/* 真实主题配色（与程序 Config.cpp 的 GetCandPalette 一致）：bg, fg, selBg, selFg, hint, selHint, arrow, edge */
 const THEMES = [
   {id:1,  name:'暗夜黑',   c:['#202020','#e6e6e6','#00783c','#ffffff','#8c8c8c','#c8ffdc','#646464','#464a50']},
-  {id:2,  name:'经典白',   c:['#fafafa','#141414','#2d2d32','#ffffff','#505050','#cdcdD2','#7d7d7d','#afb4b9']},
+  {id:2,  name:'经典白',   c:['#fafafa','#141414','#2d2d32','#ffffff','#505050','#cdcdd2','#7d7d7d','#afb4b9']},
   {id:3,  name:'深海蓝',   c:['#121e30','#d6e4f2','#1e6ebe','#ffffff','#7896b4','#d2ebff','#506982','#283c55']},
   {id:4,  name:'护眼绿',   c:['#eef6eb','#18301a','#267434','#ffffff','#50644e','#d6f0d2','#748870','#a4b89c']},
   {id:5,  name:'暖阳橙',   c:['#fff8eb','#3c2612','#a85614','#ffffff','#7a5e3c','#ffeed4','#947e5e','#d0ba96']},
@@ -442,9 +208,9 @@ const THEMES = [
   {id:9,  name:'天空蓝',   c:['#ecf6ff','#14304c','#1a68b0','#ffffff','#4c6a88','#cee8ff','#6e88a0','#a6bed2']},
   {id:10, name:'樱花粉',   c:['#fff0f4','#542032','#a83262','#ffffff','#84586a','#ffe2ee','#987482','#d8b2c0']},
   {id:11, name:'石墨灰',   c:['#2c2e32','#e2e6ea','#6e747c','#ffffff','#969ca2','#e0e6ec','#60656c','#484c52']},
-  {id:12, name:'柠檬黄',   c:['#fffcE8','#423810','#88680a','#ffffff','#746838','#fff6cd','#8c8054','#d0c490']},
+  {id:12, name:'柠檬黄',   c:['#fffce8','#423810','#88680a','#ffffff','#746838','#fff6cd','#8c8054','#d0c490']},
   {id:13, name:'玫瑰红',   c:['#341a22','#f4e0e8','#c23a60','#ffffff','#a87688','#ffd6e4','#6c4854','#52303c']},
-  {id:14, name:'青瓷色',   c:['#e8f6f2','#143a32','#187462','#ffffff','#4a6e64','#c8f0e6','#688a82','#9ec2b8']},
+  {id:14, name:'奶油绿',   c:['#f6f8e6','#303a1e','#4c742c','#ffffff','#687252','#e2f0c8','#7c8860','#c4cea4']},
   {id:15, name:'午夜蓝',   c:['#121628','#d8e0f4','#3a52b2','#ffffff','#7480b0','#cedcff','#424e74','#2c3452']},
   {id:16, name:'莓果粉',   c:['#301a2a','#f8e0ee','#ce4892','#ffffff','#b27e9e','#ffd6ec','#704c64','#543248']},
   {id:17, name:'酒红',     c:['#2c181c','#f2e0e4','#9c3048','#ffffff','#a87a84','#ffd4dc','#68464e','#4c2e34']},
@@ -453,224 +219,104 @@ const THEMES = [
   {id:20, name:'奶油黄',   c:['#fffaeC','#403216','#886418','#ffffff','#70603a','#fff2d0','#8a7a54','#d0c096']}
 ];
 
+const now = new Date();
+const dateLabel = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 星期${'日一二三四五六'[now.getDay()]}`;
 const GROUPS = [
   {code:'khk', items:[['中','ghk'],['忠','n'],['终','xt'],['种','t'],['钟','q'],['肿','e'],['仲','w'],['众','ww'],['重','t'],['虫','j']]},
   {code:'xiaoyi', items:[['小易',''],['效益',''],['笑意',''],['小艺',''],['小一',''],['夏意',''],['晓毅',''],['肖毅',''],['小怡',''],['孝义','']]},
-  {code:'date', items:[['2026年12月22日 星期二',''],['2026/12/22',''],['2026-12-22',''],['星期二','']]}
-];
-
-const KEYS = [
-  ['中英文切换','Shift'],['全角/半角标点','Shift+Space'],
-  ['临时大写字母','Shift+字母'],['上屏第一个候选','空格'],
-  ['选择第 N 个候选','1~9 / 0'],['候选翻页','+ / -'],
-  ['清空当前编码','Esc'],['删除一个编码','Backspace'],
-  ['显示/隐藏候选框','Ctrl+Alt+"="'],['临时显示候选框','=']
+  {code:'date', items:[[dateLabel,''],[''+now.getFullYear()+'/'+('0'+(now.getMonth()+1)).slice(-2)+'/'+('0'+now.getDate()).slice(-2),''],['星期二','']]}
 ];
 
 const isLight = c => (parseInt(c[0].slice(1,3),16)*299 + parseInt(c[0].slice(3,5),16)*587 + parseInt(c[0].slice(5,7),16)*114)/1000 > 150;
 const mix = (a,b,p)=>{
   const h=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];
-  const A=h(a),B=h(b);const r=A.map((v,i)=>Math.round(v+(B[i]-v)*p/100));
+  const A=h(a),B=h(b),r=A.map((v,i)=>Math.round(v+(B[i]-v)*p/100));
   return '#'+r.map(v=>v.toString(16).padStart(2,'0')).join('');
 };
+let curTheme=4, curCount=5, curGroup=0, curFS=21, curSel=0;
 
-let curTheme = 4;   // 默认护眼绿
-let curCount = 5;
-let curGroup = 0;
-let curFS = 21;
-let curSel = 0;
-
-/* 构造一个候选框 DOM（还原真实配色与结构） */
-function buildCand(theme, group, count, fs, sel, clickable){
-  const c = theme.c, light = isLight(c);
-  const box = document.createElement('div');
-  box.className = 'cand';
-  box.style.cssText = `background:${c[0]};color:${c[1]};border-color:${c[7]};font-size:${fs}px`;
-  const items = GROUPS[group].items.slice(0, count);
-  const img = [];
-  items.forEach((it,i)=>{
-    const chosen = i===sel;
-    const hoverBg = light ? mix(c[0],c[2],64) : mix(c[0],c[2],45);
-    const el = document.createElement('div');
+function buildCand(theme, group, count, fs, sel){
+  const c=theme.c, light=isLight(c), box=document.createElement('div');
+  box.className='cand';
+  box.style.cssText=`background:${c[0]};color:${c[1]};border-color:${c[7]};font-size:${fs}px`;
+  GROUPS[group].items.slice(0,count).forEach((it,i)=>{
+    const chosen=i===sel, hover=light?mix(c[0],c[2],64):mix(c[0],c[2],45);
+    const el=document.createElement('div');
     el.className='cand-item';
-    el.style.background = chosen ? c[2] : 'transparent';
-    el.style.cssText += `;${chosen?'':''}`;
-    el.innerHTML = `<span class="num" style="color:${chosen?c[3]:c[1]}">${(i+1)%10}.</span>`+
+    el.style.cssText=`background:${chosen?c[2]:'transparent'}`;
+    el.innerHTML=`<span class="num" style="color:${chosen?c[3]:c[1]}">${i+1}.</span>`+
       `<span class="txt" style="color:${chosen?c[3]:c[1]}">${it[0]}</span>`+
       (it[1]?`<span class="hint" style="color:${chosen?c[5]:c[4]}">${it[1]}</span>`:'');
-    el._hover = hoverBg; el._chosen = chosen; el._idx = i;
-    el._baseStyle = el.style.background;
-    if(!chosen){
-      el.addEventListener('mouseenter',()=>el.style.background=el._hover);
-      el.addEventListener('mouseleave',()=>el.style.background='transparent');
-    }
-    if(clickable){
-      el.addEventListener('click',()=>{
-        curSel = i; renderDemo();
-      });
-    }
+    if(!chosen){el.onmouseenter=()=>el.style.background=hover;el.onmouseleave=()=>el.style.background='transparent';}
+    else el.onclick=()=>{curSel=i;renderDemo();};
     box.appendChild(el);
   });
-  const arrows = document.createElement('div');
-  arrows.className='cand-arrows';
-  arrows.innerHTML = `<span class="off" style="color:${c[6]}">&lt;</span><span style="color:${c[1]}">&gt;</span>`;
-  box.appendChild(arrows);
+  const ar=document.createElement('div');ar.className='cand-arrows';
+  ar.innerHTML=`<span class="off" style="color:${c[6]}">&lt;</span><span style="color:${c[1]}">&gt;</span>`;
+  box.appendChild(ar);
   return box;
 }
-
-/* Hero 静态演示 */
-function renderHero(){
-  const t = THEMES.find(x=>x.id===4);
-  const host = document.getElementById('heroCand');
-  host.innerHTML='';
-  host.appendChild(buildCand(t,1,5,18,0,false));
-  const u=document.createElement('div');
-  u.className='underline';u.style.background=t.c[2];u.style.width='62px';
-  document.getElementById('heroInput').appendChild(u);
-}
-
-/* 主演示器 */
 function renderDemo(){
-  const t = THEMES.find(x=>x.id===curTheme);
-  document.getElementById('demoCode').textContent = GROUPS[curGroup].code;
-  const u = document.getElementById('demoUnderline');
-  u.style.background = t.c[2];
-  u.style.width = (GROUPS[curGroup].code.length*13+6)+'px';
-  const host = document.getElementById('demoCand');
-  host.innerHTML='';
-  host.appendChild(buildCand(t,curGroup,curCount,curFS,curSel,true));
-  document.getElementById('fsVal').textContent = curFS+' px';
+  const t=THEMES.find(x=>x.id===curTheme);
+  document.getElementById('demoCode').textContent=GROUPS[curGroup].code;
+  const u=document.getElementById('demoUnderline');
+  u.style.background=t.c[2];u.style.width=(GROUPS[curGroup].code.length*13+6)+'px';
+  const host=document.getElementById('demoCand');host.innerHTML='';
+  host.appendChild(buildCand(t,curGroup,curCount,curFS,curSel));
+  document.getElementById('fsVal').textContent=curFS+' px';
 }
-
-/* 色板 */
 function renderSwatches(){
-  const host = document.getElementById('swatches');
-  host.innerHTML='';
+  const host=document.getElementById('swatches');host.innerHTML='';
   THEMES.forEach(t=>{
     const s=document.createElement('div');
     s.className='sw'+(t.id===curTheme?' on':'');
-    s.style.background=t.c[0];
-    s.style.setProperty('--sw-mark',t.c[2]);
-    s.title=t.name+' '+t.c[0];
-    s.addEventListener('click',()=>{
-      curTheme=t.id;renderSwatches();renderDemo();
-    });
+    s.style.background=t.c[0];s.style.setProperty('--sw-mark',t.c[2]);s.title=t.name;
+    s.onclick=()=>{curTheme=t.id;renderSwatches();renderDemo();};
     host.appendChild(s);
   });
 }
-
-/* 主题画廊 */
-function renderGallery(){
-  const host=document.getElementById('gallery');
-  host.innerHTML='';
-  const picks=[1,4,2,16,9,20];
-  picks.forEach(id=>{
-    const t=THEMES.find(x=>x.id===id);
-    const item=document.createElement('div');item.className='g-item';
-    const label=document.createElement('div');label.className='g-label';
-    label.innerHTML=`<i style="background:${t.c[2]}"></i>${t.name} <span style="margin-left:auto;opacity:.6">${isLight(t.c)?'浅色':'深色'}</span>`;
-    const st=document.createElement('div');st.className='g-stage';
-    st.appendChild(buildCand(t,0,3,14,0,false));
-    item.appendChild(label);item.appendChild(st);host.appendChild(item);
-  });
-}
-
-/* 快捷键 */
-function renderKeys(){
-  const host=document.getElementById('keysWrap');host.innerHTML='';
-  KEYS.forEach(([l,k])=>{
-    const r=document.createElement('div');r.className='keyrow';
-    r.innerHTML=`<span class="lbl">${l}</span><kbd>${k}</kbd>`;
-    host.appendChild(r);
-  });
-}
-
-/* 控件事件 */
-document.querySelectorAll('#countChips .chip').forEach(ch=>{
-  ch.addEventListener('click',()=>{
-    document.querySelectorAll('#countChips .chip').forEach(x=>x.classList.remove('on'));
-    ch.classList.add('on');curCount=+ch.dataset.count;
-    if(curSel>=curCount)curSel=curCount-1;
-    renderDemo();
-  });
+document.querySelectorAll('#countChips .chip').forEach(ch=>ch.onclick=()=>{
+  document.querySelectorAll('#countChips .chip').forEach(x=>x.classList.remove('on'));
+  ch.classList.add('on');curCount=+ch.dataset.count;
+  if(curSel>=curCount)curSel=curCount-1;renderDemo();
 });
-document.querySelectorAll('#groupChips .chip').forEach(ch=>{
-  ch.addEventListener('click',()=>{
-    document.querySelectorAll('#groupChips .chip').forEach(x=>x.classList.remove('on'));
-    ch.classList.add('on');curGroup=+ch.dataset.group;curSel=0;renderDemo();
-  });
+document.querySelectorAll('#groupChips .chip').forEach(ch=>ch.onclick=()=>{
+  document.querySelectorAll('#groupChips .chip').forEach(x=>x.classList.remove('on'));
+  ch.classList.add('on');curGroup=+ch.dataset.group;curSel=0;renderDemo();
 });
-document.getElementById('fontSize').addEventListener('input',e=>{
-  curFS=+e.target.value;renderDemo();
-});
+document.getElementById('fontSize').oninput=e=>{curFS=+e.target.value;renderDemo();};
+renderSwatches();renderDemo();
 
-renderHero();
-renderSwatches();
-renderDemo();
-renderGallery();
-renderKeys();
-
-/* ---------- 浏览计数 ----------
-   部署 counter-worker 后，把 Worker 地址填入 VIEW_COUNTER_API（如 https://xymini-view-counter.xxx.workers.dev）。
-   留空时自动使用 Vercount（兼容不蒜子 id 的公共计数，Cloudflare 后端）兜底，零配置即可显示。 */
-const VIEW_COUNTER_API = '';
-const VIEW_SITE_URL = 'https://xymini.github.io/';
+/* 浏览计数：留空则使用 Vercount 公共计数兜底 */
+const VIEW_COUNTER_API='';
+const VIEW_SITE_URL='https://xymini.github.io/';
 (function initViewCounter(){
-  const el = document.getElementById('viewCount');
-  if (!el) return;
-  const fmt = n => Number(n || 0).toLocaleString('zh-CN');
-  const set = n => { el.textContent = fmt(n); };
-
+  const el=document.getElementById('viewCount');if(!el)return;
+  const set=n=>{el.textContent=Number(n||0).toLocaleString('zh-CN');};
   function fallbackVercount(){
-    // 本地打开（file:// 或 localhost）时公共脚本拿不到有效站点 URL，直接按正式地址取数
-    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-      fetch('https://events.vercount.one/api/v2/log', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: VIEW_SITE_URL, isNewUv: false }),
-        signal: AbortSignal.timeout(5000),
-      }).then(r => r.json()).then(d => {
-        const v = d && d.data && d.data.site_pv;
-        if (v != null) set(v);
-      }).catch(()=>{});
+    if(location.protocol==='file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+      fetch('https://events.vercount.one/api/v2/log',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({url:VIEW_SITE_URL,isNewUv:false}),signal:AbortSignal.timeout(5000)})
+        .then(r=>r.json()).then(d=>{if(d&&d.data&&d.data.site_pv!=null)set(d.data.site_pv);}).catch(()=>{});
       return;
     }
-    if (document.getElementById('vercount-script')) return;
-    const s = document.createElement('script');
-    s.id = 'vercount-script';
-    s.src = 'https://events.vercount.one/js';
-    s.async = true;
+    if(document.getElementById('vercount-script'))return;
+    const s=document.createElement('script');s.id='vercount-script';s.src='https://events.vercount.one/js';s.async=true;
     document.head.appendChild(s);
-    const bz = document.getElementById('busuanzi_value_site_pv');
-    let ticks = 0;
-    const timer = setInterval(()=>{
-      const v = parseInt((bz && bz.textContent || '').replace(/[^\d]/g,''), 10);
-      if (v > 0) { set(v); clearInterval(timer); }
-      else if (++ticks > 24) clearInterval(timer);
-    }, 250);
+    const bz=document.getElementById('busuanzi_value_site_pv');let ticks=0;
+    const timer=setInterval(()=>{
+      const v=parseInt((bz&&bz.textContent||'').replace(/[^\d]/g,''),10);
+      if(v>0){set(v);clearInterval(timer);}else if(++ticks>24)clearInterval(timer);
+    },250);
   }
-
-  const api = (VIEW_COUNTER_API || '').replace(/\/+$/, '');
-  if (!api) { fallbackVercount(); return; }
-
-  const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
-  const seenKey = 'xymini_viewed_' + today;
-  const req = method => fetch(api + '/api/views', {
-    method,
-    headers: { 'Content-Type': 'application/json' },
-    signal: AbortSignal.timeout(4000),
-    keepalive: method === 'POST',
-  }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-
-  req('GET').then(d => set(d.views)).catch(()=>{});
-  let seen = false;
-  try { seen = !!localStorage.getItem(seenKey); } catch(e){}
-  if (!seen) {
-    req('POST').then(d => {
-      set(d.views);
-      try { localStorage.setItem(seenKey, '1'); } catch(e){}
-    }).catch(fallbackVercount);
-  }
+  const api=(VIEW_COUNTER_API||'').replace(/\/+$/,'');
+  if(!api){fallbackVercount();return;}
+  const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10),seenKey='xymini_viewed_'+today;
+  const req=method=>fetch(api+'/api/views',{method,headers:{'Content-Type':'application/json'},
+    signal:AbortSignal.timeout(4000),keepalive:method==='POST'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});
+  req('GET').then(d=>set(d.views)).catch(()=>{});
+  let seen=false;try{seen=!!localStorage.getItem(seenKey);}catch(e){}
+  if(!seen)req('POST').then(d=>{set(d.views);try{localStorage.setItem(seenKey,'1');}catch(e){}}).catch(fallbackVercount);
 })();
 </script>
 </body>
