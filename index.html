@@ -59,10 +59,12 @@
   .card p{font-size:12px;line-height:1.5;color:var(--sub)}
 
   .spotlight{display:flex;align-items:center;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
+  .spotlight .eq{flex:none;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(126,226,168,.45);background:rgba(47,191,107,.18);color:var(--green2);font-size:32px;font-weight:900;line-height:1;box-shadow:0 0 26px rgba(47,191,107,.28)}
   .spotlight h3{font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
   .spotlight-tail{font-size:.6em;font-weight:600;color:var(--sub);letter-spacing:0}
+  .spotlight-tail kbd{padding:0 6px;border-radius:5px;font-weight:700;box-shadow:none}
   .spotlight kbd{display:inline-block;padding:1px 10px;border-radius:7px;border:1px solid var(--green);background:rgba(47,191,107,.22);color:var(--green2);font:800 .95em/1.5 "Segoe UI",sans-serif;box-shadow:0 2px 0 rgba(47,191,107,.45)}
-  @media(max-width:600px){.spotlight{text-align:center;padding:16px 18px}}
+  @media(max-width:600px){.spotlight{flex-direction:column;text-align:center;gap:14px;padding:22px 18px}}
 
   .lab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .lab-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
@@ -83,7 +85,7 @@
   .sw:hover{transform:scale(1.12)}
   .sw.on{border-color:var(--green2);box-shadow:0 0 0 2px rgba(47,191,107,.5)}
   .sw::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(135deg,transparent 50%,var(--sw-mark) 50%)}
-  .stage{min-height:170px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:24px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.08),transparent 62%)}
+  .stage{min-height:84px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.08),transparent 62%)}
   .fake-input{width:min(72px,100%);min-height:32px;flex:none;border-radius:8px;background:#fbfcfb;border:1px solid #cfd6d1;display:flex;align-items:center;padding:0 10px;position:relative}
   .fake-input .typed{font-size:15px;color:#1a1a1a;letter-spacing:.5px}
   .underline{height:3px;border-radius:2px;position:absolute;left:15px;bottom:8px}
@@ -139,8 +141,9 @@
     </div>
     <div class="sec-head"><span class="kicker">Interactive Demo</span><h2>候选框，按你的习惯来</h2></div>
     <div class="spotlight">
+      <div class="eq">＝</div>
       <div>
-        <h3>候选框可以隐藏，按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示<span class="spotlight-tail">，上屏后自动隐藏</span></h3>
+        <h3>候选框可以隐藏，<span class="spotlight-tail">需要选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示，上屏后自动隐藏</span></h3>
       </div>
     </div>
   </div>
