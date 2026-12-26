@@ -34,11 +34,10 @@
   section{padding:28px 0}
   .hero{padding:36px 0 12px;text-align:center}
 #features{padding-top:16px}
-  .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:11.5px;color:var(--sub);margin-bottom:12px}
-  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
   .hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.18;font-weight:900;letter-spacing:-.5px}
   .hero h1 .g{background:linear-gradient(100deg,#7ee2a8,#2fbf6b 55%,#5ad0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero .lead{max-width:580px;margin:10px auto 0;font-size:14px;color:var(--sub)}
+  .hero .lead b{color:var(--txt);font-weight:800}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:11px;font-size:14.5px;font-weight:700;transition:.2s}
   .btn-primary{background:linear-gradient(100deg,#2fbf6b,#28a85c);color:#041a0c;box-shadow:0 8px 28px var(--glow)}
   .btn-primary:hover{transform:translateY(-2px)}
@@ -60,11 +59,12 @@
 
   .spotlight{display:flex;align-items:center;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
   .spotlight .eq{flex:none;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(126,226,168,.45);background:rgba(47,191,107,.18);color:var(--green2);font-size:32px;font-weight:900;line-height:1;box-shadow:0 0 26px rgba(47,191,107,.28)}
-  .spotlight h3{font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
-  .spotlight-tail{font-size:.6em;font-weight:600;color:var(--sub);letter-spacing:0}
+  .spotlight h3{display:flex;align-items:flex-start;gap:48px;font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
+  .spotlight-main{flex:none}
+  .spotlight-tail{flex:1;text-align:left;font-size:.6em;font-weight:600;color:var(--sub);letter-spacing:0}
   .spotlight-tail kbd{padding:0 6px;border-radius:5px;font-weight:700;box-shadow:none}
   .spotlight kbd{display:inline-block;padding:1px 10px;border-radius:7px;border:1px solid var(--green);background:rgba(47,191,107,.22);color:var(--green2);font:800 .95em/1.5 "Segoe UI",sans-serif;box-shadow:0 2px 0 rgba(47,191,107,.45)}
-  @media(max-width:600px){.spotlight{flex-direction:column;text-align:center;gap:14px;padding:22px 18px}}
+  @media(max-width:600px){.spotlight{flex-direction:column;text-align:center;gap:14px;padding:22px 18px}.spotlight h3{display:block}.spotlight-tail{text-align:center}}
 
   .lab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .lab-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
@@ -86,10 +86,10 @@
   .sw.on{border-color:var(--green2);box-shadow:0 0 0 2px rgba(47,191,107,.5)}
   .sw::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(135deg,transparent 50%,var(--sw-mark) 50%)}
   .stage{min-height:84px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.08),transparent 62%)}
-  .fake-input{width:min(72px,100%);min-height:32px;flex:none;border-radius:8px;background:#fbfcfb;border:1px solid #cfd6d1;display:flex;align-items:center;padding:0 10px;position:relative}
+  .fake-input{width:min(72px,100%);min-height:32px;flex:none;border-radius:8px;background:#fbfcfb;border:1px solid #cfd6d1;display:flex;align-items:center;padding:0 10px;position:relative;transform:translateY(-12px)}
   .fake-input .typed{font-size:15px;color:#1a1a1a;letter-spacing:.5px}
   .underline{height:3px;border-radius:2px;position:absolute;left:15px;bottom:8px}
-  .cand{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5);border:1px solid;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  .cand{transform:translateY(0);display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5);border:1px solid;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
   .cand-item{display:flex;align-items:center;gap:5px;padding:0 11px;cursor:pointer;white-space:nowrap}
   .cand-item .num{font-size:.72em;opacity:.62;font-weight:600}
   .cand-item .txt{font-weight:600}
@@ -97,11 +97,12 @@
   .cand-arrows{display:flex;align-items:center;gap:4px;padding:0 10px;margin-left:auto;border-left:1px solid rgba(128,128,128,.25)}
   .cand-arrows span{font-size:1.05em;font-weight:700}
   .cand-arrows .off{opacity:.35}
-  @media(max-width:680px){.stage{flex-direction:column;gap:16px}}
+  @media(max-width:680px){.stage{flex-direction:column;gap:16px}.fake-input,.cand{transform:none}}
 
 
   .links{margin-top:10px;display:flex;gap:20px;justify-content:center;font-size:12.5px;color:var(--sub)}
-  .links a{text-decoration:underline;text-underline-offset:3px}
+  .links a{text-decoration:none}
+  .links a .mailaddr{text-decoration:underline;text-underline-offset:3px}
   .links a:hover{color:var(--green2)}
   footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--sub);font-size:12.5px}
   footer .fl{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:6px}
@@ -124,9 +125,8 @@
 </header>
 
 <section class="hero wrap">
-  <div class="badge"><span class="dot"></span> v1.0 绿色版 · 免安装 · 单文件 · Win7~Win11 直接运行</div>
   <h1>会五笔，就会用<span class="g">小易</span></h1>
-  <p class="lead">五笔86 与拼音混输的全局中文输入法。绿色版单文件，下载后双击即用，无需安装、无需管理员、不进语言栏，在任意程序的文本框里都能打字。</p>
+  <p class="lead">五笔86 与拼音混输的全局中文输入法。<b>绿色版单文件</b>，下载后双击即用，无需安装、无需管理员、不进语言栏，在任意程序的文本框里都能打字。</p>
 </section>
 
 <section id="features">
@@ -143,7 +143,7 @@
     <div class="spotlight">
       <div class="eq">＝</div>
       <div>
-        <h3>候选框可以隐藏，<span class="spotlight-tail">需要选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示，上屏后自动隐藏</span></h3>
+        <h3><span class="spotlight-main">候选框可以隐藏</span><span class="spotlight-tail">使用五笔时，95%以上场合都不需要候选框，只是偶尔需要，<br>偶尔选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示，上屏后自动隐藏</span></h3>
       </div>
     </div>
   </div>
@@ -193,7 +193,7 @@
 <footer>
   <div class="wrap">
     <div class="fl"><img src="assets/logo.png" alt=""><b>小易五笔86版</b> · v1.0</div>
-    <div class="links"><a href="mailto:sq0100@foxmail.com">联系作者：sq0100@foxmail.com</a></div>
+    <div class="links"><a href="mailto:sq0100@foxmail.com">意见反馈：<span class="mailaddr">sq0100@foxmail.com</span></a></div>
     <div class="viewcount">本站浏览 <b id="viewCount">—</b> 次<span id="busuanzi_value_site_pv" hidden></span></div>
   </div>
 </footer>
