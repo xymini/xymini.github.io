@@ -57,14 +57,15 @@
   .card h3{font-size:13.5px;margin-bottom:3px}
   .card p{font-size:12px;line-height:1.5;color:var(--sub)}
 
-  .spotlight{display:flex;align-items:center;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
+  .spotlight{display:flex;align-items:flex-start;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
   .spotlight .eq{flex:none;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(126,226,168,.45);background:rgba(47,191,107,.18);color:var(--green2);font-size:32px;font-weight:900;line-height:1;box-shadow:0 0 26px rgba(47,191,107,.28)}
   .spotlight h3{display:flex;align-items:flex-start;gap:48px;font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
-  .spotlight-main{flex:none}
+  .spotlight-main{flex:none;height:54px;display:flex;align-items:center}
   .spotlight-tail{flex:1;text-align:left;font-size:.6em;font-weight:600;color:var(--sub);letter-spacing:0}
   .spotlight-tail kbd{padding:0 6px;border-radius:5px;font-weight:700;box-shadow:none}
+  .spotlight-tail .pt{color:var(--green2);font-weight:800}
   .spotlight kbd{display:inline-block;padding:1px 10px;border-radius:7px;border:1px solid var(--green);background:rgba(47,191,107,.22);color:var(--green2);font:800 .95em/1.5 "Segoe UI",sans-serif;box-shadow:0 2px 0 rgba(47,191,107,.45)}
-  @media(max-width:600px){.spotlight{flex-direction:column;text-align:center;gap:14px;padding:22px 18px}.spotlight h3{display:block}.spotlight-tail{text-align:center}}
+  @media(max-width:600px){.spotlight{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:22px 18px}.spotlight h3{display:block}.spotlight-main{height:auto;display:block}.spotlight-tail{text-align:center}}
 
   .lab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .lab-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
@@ -100,10 +101,6 @@
   @media(max-width:680px){.stage{flex-direction:column;gap:16px}.fake-input,.cand{transform:none}}
 
 
-  .links{margin-top:10px;display:flex;gap:20px;justify-content:center;font-size:12.5px;color:var(--sub)}
-  .links a{text-decoration:none}
-  .links a .mailaddr{text-decoration:underline;text-underline-offset:3px}
-  .links a:hover{color:var(--green2)}
   footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--sub);font-size:12.5px}
   footer .fl{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:6px}
   footer img{width:24px;height:24px;border-radius:6px}
@@ -133,17 +130,17 @@
   <div class="wrap">
     <div class="grid">
       <div class="card"><h3>五笔86 + 拼音混输</h3><p>支持纯五笔、纯拼音、英文模式；忘记五笔码时直接拼拼音，用户库自定义词自动算码置顶。</p></div>
-      <div class="card"><h3>绿色版 · 免安装</h3><p>单个 exe 约 2.8 MB，拷走即用，不写系统、不进语言栏、免管理员，Win7~Win11 直接运行。</p></div>
+      <div class="card"><h3>绿色版 · 免安装</h3><p>单个 exe 约 2.2 MB，拷走即用，不写系统、不进语言栏、免管理员，Win7~Win11 直接运行。</p></div>
       <div class="card"><h3>调频与 GBK 检索</h3><p>选字加分越用越顺手；可按需切换 GBK 生僻字库或仅空码检索。</p></div>
       <div class="card"><h3>20 套主题</h3><p>护眼绿、暗夜黑、奶油绿……深浅兼备，支持跟随系统明暗。</p></div>
       <div class="card"><h3>快捷码与智能标点</h3><p>date / now / time / week 直接出日期时间；z 重复上屏，数字后标点自动半角。</p></div>
-      <div class="card"><h3>鼠标友好</h3><p>候选可点选翻页；候选框内滚轮调字号、主题与每页候选数。</p></div>
+      <div class="card"><h3>鼠标友好</h3><p>候选可点选/翻页；右键可拖动；框内滚轮调字号、主题与每页候选数。</p></div>
     </div>
     <div class="sec-head"><span class="kicker">Interactive Demo</span><h2>候选框，按你的习惯来</h2></div>
     <div class="spotlight">
       <div class="eq">＝</div>
       <div>
-        <h3><span class="spotlight-main">候选框可以隐藏</span><span class="spotlight-tail">使用五笔时，95%以上场合都不需要候选框，只是偶尔需要，<br>偶尔选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示，上屏后自动隐藏</span></h3>
+        <h3><span class="spotlight-main">候选框可以隐藏</span><span class="spotlight-tail"><span class="pt">•</span> 使用五笔时，约八成场合无需选字<br><span class="pt">•</span> 偶尔选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示候选框<br><span class="pt">•</span> 可以设置重码时临时显示候选框</span></h3>
       </div>
     </div>
   </div>
@@ -193,7 +190,6 @@
 <footer>
   <div class="wrap">
     <div class="fl"><img src="assets/logo.png" alt=""><b>小易五笔86版</b> · v1.0</div>
-    <div class="links"><a href="mailto:sq0100@foxmail.com">意见反馈：<span class="mailaddr">sq0100@foxmail.com</span></a></div>
     <div class="viewcount">本站浏览 <b id="viewCount">—</b> 次<span id="busuanzi_value_site_pv" hidden></span></div>
   </div>
 </footer>
