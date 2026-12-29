@@ -46,6 +46,8 @@
   .dlcount b{color:var(--green2);font-variant-numeric:tabular-nums}
 
   .sec-head{text-align:center;margin:26px 0 22px}
+  #features .sec-head:last-child{margin-bottom:4px}
+  #lab{padding-top:12px}
   .kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--green);margin-bottom:8px}
   .sec-head h2{font-size:clamp(24px,3.6vw,32px);font-weight:850}
 
@@ -69,10 +71,10 @@
   .card h3{font-size:13.5px;margin-bottom:3px;color:var(--ct)}
   .card p{font-size:12px;line-height:1.5;color:var(--sub)}
 
-  .spotlight{display:flex;align-items:flex-start;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
+  .spotlight{display:flex;align-items:flex-start;gap:18px;margin-top:16px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
   .spotlight .eq{flex:none;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(126,226,168,.45);background:rgba(47,191,107,.18);color:var(--green2);font-size:32px;font-weight:900;line-height:1;box-shadow:0 0 26px rgba(47,191,107,.28)}
   .spotlight h3{display:flex;align-items:flex-start;gap:48px;font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
-  .spotlight-main{flex:none;height:54px;display:flex;align-items:center}
+  .spotlight-main{flex:none;height:54px;display:flex;align-items:center;font-size:22px}
   .spotlight-tail{flex:1;text-align:left;font-size:.6em;font-weight:600;color:var(--sub);letter-spacing:0}
   .spotlight-tail kbd{padding:0 6px;border-radius:5px;font-weight:700;box-shadow:none}
   .spotlight-tail .pt{color:var(--green2);font-weight:800}
@@ -81,7 +83,7 @@
 
   .lab{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .lab-bar{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
-  .lab-bar .title{font-size:16px;color:var(--sub)}
+  .lab-bar .title{font-size:22px;font-weight:900;color:var(--txt)}
   .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:18px 20px;border-top:1px solid var(--line);background:rgba(0,0,0,.12)}
   @media(max-width:760px){.controls{grid-template-columns:1fr}}
   .ctrl label{display:block;font-size:12px;color:var(--sub);margin-bottom:8px;font-weight:600}
@@ -138,6 +140,7 @@
 
 <section id="features">
   <div class="wrap">
+    <div class="sec-head"><span class="kicker">Features</span><h2>轻巧好用，功能齐全</h2></div>
     <div class="grid">
       <div class="card c1"><h3>五笔86 + 拼音混输</h3><p>支持纯五笔、纯拼音、英文模式；忘记五笔码时直接拼拼音，用户库自定义词自动算码置顶。</p></div>
       <div class="card c2"><h3>绿色版 · 免安装</h3><p>单个 exe 约 2.2 MB，拷走即用，不写系统、不进语言栏、免管理员。</p></div>
@@ -149,19 +152,13 @@
       <div class="card c6"><h3>鼠标友好</h3><p>候选可点选/翻页；右键可拖动；框内滚轮调字号、主题与每页候选数。</p></div>
     </div>
     <div class="sec-head"><span class="kicker">Interactive Demo</span><h2>候选框，按你的习惯来</h2></div>
-    <div class="spotlight">
-      <div class="eq">＝</div>
-      <div>
-        <h3><span class="spotlight-main">候选框可以隐藏</span><span class="spotlight-tail"><span class="pt">•</span> 使用五笔时，约八成场合无需选字<br><span class="pt">•</span> 偶尔选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示候选框<br><span class="pt">•</span> 隐藏候选框时重码自动临时显示，也可以设置不显示</span></h3>
-      </div>
-    </div>
   </div>
 </section>
 
 <section id="lab">
   <div class="wrap">
     <div class="lab">
-      <div class="lab-bar"><span class="title">候选框预览</span></div>
+      <div class="lab-bar"><span class="title">候选框可定制</span></div>
       <div class="stage" id="stage">
         <div class="fake-input" id="demoInput"><span class="typed" id="demoCode">yghg</span><span class="underline" id="demoUnderline"></span></div>
         <div class="cand" id="demoCand"></div>
@@ -189,6 +186,12 @@
             <span class="chip" data-group="2">date 日期</span>
           </div>
         </div>
+      </div>
+    </div>
+    <div class="spotlight">
+      <div class="eq">＝</div>
+      <div>
+        <h3><span class="spotlight-main">候选框可以隐藏</span><span class="spotlight-tail"><span class="pt">•</span> 使用五笔时，约八成场合无需选字<br><span class="pt">•</span> 偶尔选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示候选框<br><span class="pt">•</span> 隐藏候选框时重码自动临时显示，也可以设置不显示</span></h3>
       </div>
     </div>
   </div>
