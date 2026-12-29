@@ -72,7 +72,7 @@
   .card p{font-size:12px;line-height:1.5;color:var(--sub)}
 
   .spotlight{display:flex;align-items:flex-start;gap:18px;margin-top:16px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
-  .spotlight .eq{flex:none;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(126,226,168,.45);background:rgba(47,191,107,.18);color:var(--green2);font-size:32px;font-weight:900;line-height:1;box-shadow:0 0 26px rgba(47,191,107,.28)}
+  .spotlight>div{flex:1}
   .spotlight h3{display:flex;align-items:flex-start;gap:48px;font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.3px;line-height:1.35}
   .spotlight-main{flex:none;height:54px;display:flex;align-items:center;font-size:22px}
   .spotlight-tail{flex:1;text-align:left;font-size:.6em;font-weight:600;color:var(--sub);letter-spacing:0}
@@ -189,7 +189,6 @@
       </div>
     </div>
     <div class="spotlight">
-      <div class="eq">＝</div>
       <div>
         <h3><span class="spotlight-main">候选框可以隐藏</span><span class="spotlight-tail"><span class="pt">•</span> 使用五笔时，约八成场合无需选字<br><span class="pt">•</span> 偶尔选字时可以按 <kbd>－</kbd> 或 <kbd>＝</kbd> 临时显示候选框<br><span class="pt">•</span> 隐藏候选框时重码自动临时显示，也可以设置不显示</span></h3>
       </div>
