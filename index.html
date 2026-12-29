@@ -49,12 +49,24 @@
   .kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--green);margin-bottom:8px}
   .sec-head h2{font-size:clamp(24px,3.6vw,32px);font-weight:850}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:540px){.grid{grid-template-columns:1fr}}
-  .card{padding:11px 15px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);transition:.2s}
-  .card:hover{transform:translateY(-3px);border-color:rgba(47,191,107,.45);background:var(--panel2)}
-  .card h3{font-size:13.5px;margin-bottom:3px}
+  /* 8 张卡片：前 6 张保持原 3 列宽度，新增 2 张平分末行；每张独立底色 */
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .grid .card{grid-column:span 2}
+  .grid .card:nth-child(n+7){grid-column:span 3}
+  @media(max-width:800px){.grid{grid-template-columns:repeat(4,1fr)}.grid .card,.grid .card:nth-child(n+7){grid-column:span 2}}
+  @media(max-width:540px){.grid{grid-template-columns:1fr}.grid .card,.grid .card:nth-child(n+7){grid-column:auto}}
+  .card{--cb:rgba(255,255,255,.045);--ch:rgba(255,255,255,.075);--eb:var(--line);--eh:rgba(47,191,107,.45);--ct:var(--txt);
+        padding:11px 15px;border:1px solid var(--eb);border-radius:var(--radius);background:linear-gradient(135deg,var(--cb),rgba(0,0,0,.12));transition:.2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--eh);background:linear-gradient(135deg,var(--ch),var(--cb))}
+  .card.c1{--cb:rgba(38,205,105,.28); --ch:rgba(38,205,105,.44); --eb:rgba(62,225,130,.68); --eh:rgba(126,240,175,1); --ct:#8cf2b7}
+  .card.c2{--cb:rgba(46,145,245,.28); --ch:rgba(46,145,245,.44); --eb:rgba(80,175,255,.68); --eh:rgba(145,210,255,1); --ct:#8fd0ff}
+  .card.c3{--cb:rgba(245,150,42,.28); --ch:rgba(245,150,42,.44); --eb:rgba(255,175,80,.68); --eh:rgba(255,210,145,1); --ct:#ffc987}
+  .card.c4{--cb:rgba(165,95,245,.28); --ch:rgba(165,95,245,.44); --eb:rgba(190,135,255,.68); --eh:rgba(220,185,255,1); --ct:#d4a9ff}
+  .card.c5{--cb:rgba(30,200,215,.28); --ch:rgba(30,200,215,.44); --eb:rgba(70,220,235,.68); --eh:rgba(150,242,250,1); --ct:#8cecf2}
+  .card.c6{--cb:rgba(240,85,150,.28); --ch:rgba(240,85,150,.44); --eb:rgba(255,125,180,.68); --eh:rgba(255,180,215,1); --ct:#ffabcf}
+  .card.c7{--cb:rgba(230,190,38,.26); --ch:rgba(230,190,38,.42); --eb:rgba(250,215,85,.68); --eh:rgba(255,235,150,1); --ct:#ffe48a}
+  .card.c8{--cb:rgba(95,120,250,.28); --ch:rgba(95,120,250,.44); --eb:rgba(135,155,255,.68); --eh:rgba(185,200,255,1); --ct:#aebbff}
+  .card h3{font-size:13.5px;margin-bottom:3px;color:var(--ct)}
   .card p{font-size:12px;line-height:1.5;color:var(--sub)}
 
   .spotlight{display:flex;align-items:flex-start;gap:18px;padding:16px 24px;border-radius:16px;border:1px solid rgba(47,191,107,.5);background:linear-gradient(120deg,rgba(47,191,107,.18),rgba(47,191,107,.04));box-shadow:0 10px 40px rgba(47,191,107,.12)}
@@ -129,12 +141,14 @@
 <section id="features">
   <div class="wrap">
     <div class="grid">
-      <div class="card"><h3>五笔86 + 拼音混输</h3><p>支持纯五笔、纯拼音、英文模式；忘记五笔码时直接拼拼音，用户库自定义词自动算码置顶。</p></div>
-      <div class="card"><h3>绿色版 · 免安装</h3><p>单个 exe 约 2.2 MB，拷走即用，不写系统、不进语言栏、免管理员，Win7~Win11 直接运行。</p></div>
-      <div class="card"><h3>调频与 GBK 检索</h3><p>选字加分越用越顺手；可按需切换 GBK 生僻字库或仅空码检索。</p></div>
-      <div class="card"><h3>20 套主题</h3><p>护眼绿、暗夜黑、奶油绿……深浅兼备，支持跟随系统明暗。</p></div>
-      <div class="card"><h3>快捷码与智能标点</h3><p>date / now / time / week 直接出日期时间；z 重复上屏，数字后标点自动半角。</p></div>
-      <div class="card"><h3>鼠标友好</h3><p>候选可点选/翻页；右键可拖动；框内滚轮调字号、主题与每页候选数。</p></div>
+      <div class="card c1"><h3>五笔86 + 拼音混输</h3><p>支持纯五笔、纯拼音、英文模式；忘记五笔码时直接拼拼音，用户库自定义词自动算码置顶。</p></div>
+      <div class="card c2"><h3>绿色版 · 免安装</h3><p>单个 exe 约 2.2 MB，拷走即用，不写系统、不进语言栏、免管理员。</p></div>
+      <div class="card c4"><h3>候选框 20 套主题</h3><p>护眼绿、暗夜黑、薰衣草……深浅兼备，支持跟随系统明暗。</p></div>
+      <div class="card c7"><h3>打字测速</h3><p>内置实时速度提示，显示「打字速度：xx 字/分钟」，练五笔、比手速随时看得见。</p></div>
+      <div class="card c8"><h3>多平台兼容</h3><p>支持 WinXP SP3 / Win7 / Win10 / Win11，老机器与新系统都能直接运行。</p></div>
+      <div class="card c3"><h3>调频与 GBK 检索</h3><p>选字加分越用越顺手；可按需切换 GBK 生僻字库或仅空码检索。</p></div>
+      <div class="card c5"><h3>快捷码与智能标点</h3><p>date / now / time / week 直接出日期时间；z 重复上屏，数字后标点自动半角。</p></div>
+      <div class="card c6"><h3>鼠标友好</h3><p>候选可点选/翻页；右键可拖动；框内滚轮调字号、主题与每页候选数。</p></div>
     </div>
     <div class="sec-head"><span class="kicker">Interactive Demo</span><h2>候选框，按你的习惯来</h2></div>
     <div class="spotlight">
