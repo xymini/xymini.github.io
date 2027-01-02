@@ -34,9 +34,10 @@
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
   .brand img{width:30px;height:30px;border-radius:7px}
   .brand span{background:linear-gradient(90deg,var(--green2),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .navlinks{display:flex;gap:26px;font-size:14px;color:var(--sub)}
+  .navlinks{display:flex;gap:26px;font-size:14px;color:var(--sub);white-space:nowrap}
   .navlinks a:hover{color:var(--green2)}
-  @media(max-width:680px){.navlinks{display:none}}
+  @media(max-width:680px){.navlinks{gap:15px;font-size:13px}}
+  @media(max-width:440px){.wrap{padding:0 14px}.brand{font-size:15px;gap:7px}.brand img{width:26px;height:26px}.navlinks{gap:9px;font-size:12px}}
 
   section{padding:28px 0}
   .hero{padding:36px 0 12px;text-align:center}
