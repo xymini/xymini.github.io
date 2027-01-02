@@ -109,7 +109,7 @@
   .stage{min-height:84px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(47,191,107,.08),transparent 62%)}
   .fake-input{width:min(72px,100%);min-height:32px;flex:none;border-radius:8px;background:#fbfcfb;border:1px solid #cfd6d1;display:flex;align-items:center;padding:0 10px;position:relative;transform:translateY(-12px)}
   .fake-input .typed{font-size:15px;color:#1a1a1a;letter-spacing:.5px}
-  .underline{height:3px;border-radius:2px;position:absolute;left:15px;bottom:8px}
+  .underline{height:3px;position:absolute;left:10px;bottom:3px}
   .cand{transform:translateY(0);display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5);border:1px solid;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
   .cand-item{display:flex;align-items:center;gap:5px;padding:0 11px;cursor:pointer;white-space:nowrap}
   .cand-item .num{font-size:.72em;opacity:.62;font-weight:600}
@@ -168,7 +168,7 @@
     <div class="lab">
       <div class="lab-bar"><span class="title">候选框可定制</span></div>
       <div class="stage" id="stage">
-        <div class="fake-input" id="demoInput"><span class="typed" id="demoCode">yghg</span><span class="underline" id="demoUnderline"></span></div>
+        <div class="fake-input" id="demoInput"><span class="typed" id="demoCode">ijg</span><span class="underline" id="demoUnderline"></span></div>
         <div class="cand" id="demoCand"></div>
       </div>
       <div class="controls">
@@ -189,9 +189,10 @@
           <label>字号 <span class="rangeval" id="fsVal">21 px</span></label>
           <input type="range" id="fontSize" min="16" max="30" value="21">
           <div class="row" style="margin-top:10px" id="groupChips">
-            <span class="chip on" data-group="0">五笔 khk</span>
-            <span class="chip" data-group="1">拼音 xiaoyi</span>
-            <span class="chip" data-group="2">date 日期</span>
+            <span class="chip on" data-group="0">五笔 ijg</span>
+            <span class="chip" data-group="1">拼音 hao</span>
+            <span class="chip" data-group="2">拼音 shi</span>
+            <span class="chip" data-group="3">快捷 now</span>
           </div>
         </div>
       </div>
@@ -242,11 +243,17 @@ const THEMES = [
 ];
 
 const now = new Date();
-const dateLabel = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 星期${'日一二三四五六'[now.getDay()]}`;
+const pad2 = n => ('0'+n).slice(-2);
+const nowDate = `${now.getFullYear()}/${pad2(now.getMonth()+1)}/${pad2(now.getDate())}`;
+const nowDate2 = `${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`;
+const nowDateCN = `${now.getFullYear()}年${pad2(now.getMonth()+1)}月${pad2(now.getDate())}日`;
+const nowHMS = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+const nowHM = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
 const GROUPS = [
-  {code:'khk', items:[['中','ghk'],['忠','n'],['终','xt'],['种','t'],['钟','q'],['肿','e'],['仲','w'],['众','ww'],['重','t'],['虫','j']]},
-  {code:'xiaoyi', items:[['小易',''],['效益',''],['笑意',''],['小艺',''],['小一',''],['夏意',''],['晓毅',''],['肖毅',''],['小怡',''],['孝义','']]},
-  {code:'date', items:[[dateLabel,''],[''+now.getFullYear()+'/'+('0'+(now.getMonth()+1)).slice(-2)+'/'+('0'+now.getDate()).slice(-2),''],['星期二','']]}
+  {code:'ijg', items:[['汨',''],['小易五笔输入法','i'],['小易五笔','t'],['漫天','d']]},
+  {code:'hao', items:[['好',''],['号',''],['浩',''],['豪',''],['耗',''],['郝',''],['昊',''],['皓',''],['毫',''],['灏','']]},
+  {code:'shi', items:[['是',''],['时',''],['事',''],['使',''],['市',''],['式',''],['试',''],['石',''],['十',''],['室','']]},
+  {code:'now', items:[[nowDate+' '+nowHMS,''],[nowDate2+' '+nowHMS,''],[nowDateCN+' '+nowHMS,''],[nowDate+' '+nowHM,''],[nowDate2+' '+nowHM,'']]}
 ];
 
 const isLight = c => (parseInt(c[0].slice(1,3),16)*299 + parseInt(c[0].slice(3,5),16)*587 + parseInt(c[0].slice(5,7),16)*114)/1000 > 150;
@@ -280,9 +287,10 @@ function buildCand(theme, group, count, fs, sel){
 }
 function renderDemo(){
   const t=THEMES.find(x=>x.id===curTheme);
-  document.getElementById('demoCode').textContent=GROUPS[curGroup].code;
+  const codeEl=document.getElementById('demoCode');
+  codeEl.textContent=GROUPS[curGroup].code;
   const u=document.getElementById('demoUnderline');
-  u.style.background=t.c[2];u.style.width=(GROUPS[curGroup].code.length*13+6)+'px';
+  u.style.background='repeating-linear-gradient(90deg,'+t.c[2]+' 0 5px,transparent 5px 9px)';u.style.width=(codeEl.offsetWidth+2)+'px';
   const host=document.getElementById('demoCand');host.innerHTML='';
   host.appendChild(buildCand(t,curGroup,curCount,curFS,curSel));
   document.getElementById('fsVal').textContent=curFS+' px';
